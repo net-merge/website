@@ -15,20 +15,24 @@ export function renderReleases(markdown: string): string {
 
 let releases = "";
 let fetchedAt = 0;
+let fetching: Promise<void> | undefined; // shared, so a second visitor waits instead of finding nothing
 
 // Refreshed at most once an hour; a failure keeps the old text and tries again in a minute.
 async function currentReleases(): Promise<string> {
-  if (Date.now() - fetchedAt < 3_600_000) return releases;
-  fetchedAt = Date.now();
+  if (Date.now() - fetchedAt >= 3_600_000) await (fetching ??= refresh().finally(() => (fetching = undefined)));
+  return releases;
+}
+
+async function refresh(): Promise<void> {
   try {
     const r = await fetch(source, { signal: AbortSignal.timeout(5000) });
     if (!r.ok) throw new Error(`GitHub ${r.status}`);
     releases = renderReleases(await r.text());
+    fetchedAt = Date.now();
   } catch (e) {
     console.error("changelog:", e);
     fetchedAt = Date.now() - 3_540_000;
   }
-  return releases;
 }
 
 const fonts = [
@@ -69,8 +73,8 @@ function page(body: string): string {
 <h1>What changed</h1>
 <p><a class="button" href="${downloads}/download/net-merge-setup.exe">Download for Windows</a>
 <a href="${downloads}">All downloads</a></p>
-<p>Updating? On Windows run the new installer over the old one. On macOS: <code>brew upgrade net-merge</code>.
-On Linux: update with your package manager. <a href="/#install">Install commands</a></p>
+<p>Updating? On Windows run the new installer over the old one. On macOS and Linux run the
+<a href="/#install">install command</a> again. Linux packages also update with the rest of your system.</p>
 ${body}
 </main>
 </body>
@@ -78,12 +82,13 @@ ${body}
 }
 
 export async function changelog(): Promise<Response> {
-  const body = (await currentReleases()) ||
+  const list = await currentReleases();
+  const body = list ||
     `<p>The list could not be loaded. <a href="https://github.com/net-merge/net-merge/blob/main/CHANGELOG.md">Read it on GitHub</a>.</p>`;
   return new Response(page(body), {
     headers: {
       "Content-Type": "text/html; charset=utf-8",
-      "Cache-Control": "public, max-age=600",
+      "Cache-Control": list ? "public, max-age=600" : "no-store",
       // No scripts at all, whatever the file says.
       "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; font-src 'self'",
     },
