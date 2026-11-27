@@ -1,4 +1,5 @@
 import home from "./src/index.html";
+import { changelog } from "./changelog";
 
 const repo = "net-merge/net-merge";
 const publicDir = `${import.meta.dir}/public`;
@@ -74,6 +75,7 @@ const server = Bun.serve({
   development: process.env.NODE_ENV !== "production",
   routes: {
     "/": home,
+    "/changelog": changelog,
     "/api/stats": async () => Response.json(await currentStats(), { headers: { "Cache-Control": "public, max-age=600" } }),
     ...files,
   },
