@@ -196,7 +196,7 @@
             <figcaption>Windows: hover the icon</figcaption>
           </figure>
           <figure>
-            <img src="../public/tray-menu.png" width="248" height="476" alt="Menu: the total, each adapter with its provider and speed, tick boxes with icons, Pause Merging, version and Quit" loading="lazy" />
+            <img src="../public/tray-menu.png" width="248" height="508" alt="Menu: the total, each adapter with its provider and speed, tick boxes with icons, Pause Merging, version and Quit" loading="lazy" />
             <figcaption>Windows: the menu</figcaption>
           </figure>
         </div>
@@ -338,7 +338,7 @@
             Free code signing provided by <a href="https://about.signpath.io/">SignPath.io</a>, certificate by
             <a href="https://signpath.org/">SignPath Foundation</a>.
           </p>
-          <p>Signing is being set up: releases up to v0.3.7 are not signed.</p>
+          <p>Signing is being set up: releases up to v0.4.0 are not signed.</p>
           <p>
             Committers and reviewers: <a href="https://github.com/rohit267">@rohit267</a>. Approvers:
             <a href="https://github.com/rohit267">@rohit267</a>.
@@ -351,10 +351,10 @@
             only connects to <code>1.1.1.1</code> and <code>8.8.8.8</code> (Cloudflare and Google public DNS,
             and their IPv6 addresses) on port 443, with a connection that sends no data, to see whether each
             of your connections has internet; and to <code>api.github.com</code>, where the tray reads the
-            newest release number at start and every 6 hours.
+            newest release number at start and every 6 hours, unless you untick <em>Check For Updates</em>.
           </p>
           <p>
-            From v0.3.8 the tray also asks <code>ipwho.is</code>, or <code>ipinfo.io</code> if that fails, who
+            From v0.4.0 the tray also asks <code>ipwho.is</code>, or <code>ipinfo.io</code> if that fails, who
             provides each connection, to show the provider's name beside it. The service sees that connection's
             public IP address. This is on by default; untick <em>Show ISP Names</em> in the menu to stop it.
           </p>
