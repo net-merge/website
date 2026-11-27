@@ -330,6 +330,35 @@
           </p>
         </div>
       </section>
+      <section class="faq" id="code-signing">
+        <h2>Code signing policy</h2>
+        <div class="qa">
+          <p>
+            Free code signing provided by <a href="https://about.signpath.io/">SignPath.io</a>, certificate by
+            <a href="https://signpath.org/">SignPath Foundation</a>.
+          </p>
+          <p>Signing is being set up: releases up to v0.3.7 are not signed.</p>
+          <p>
+            Committers and reviewers: <a href="https://github.com/rohit267">@rohit267</a>. Approvers:
+            <a href="https://github.com/rohit267">@rohit267</a>.
+          </p>
+        </div>
+        <div class="qa">
+          <h3>Privacy</h3>
+          <p>
+            net-merge has no accounts, analytics or telemetry. Besides passing on your own apps' traffic, it
+            only connects to <code>1.1.1.1</code> and <code>8.8.8.8</code> (Cloudflare and Google public DNS,
+            and their IPv6 addresses) on port 443, with a connection that sends no data, to see whether each
+            of your connections has internet; and to <code>api.github.com</code>, where the tray reads the
+            newest release number at start and every 6 hours.
+          </p>
+          <p>
+            The Linux package server, <code>pkg.net-merge.org</code>, counts how many different computers
+            check for updates each day. For that it keeps a salted hash of each IP address, for that day only.
+          </p>
+        </div>
+      </section>
+
     </main>
 
     <footer class="foot">
@@ -355,6 +384,8 @@
             <li><a href="https://github.com/net-merge/net-merge/issues/new/choose">Report a problem</a></li>
             <li><a href="https://github.com/net-merge/net-merge/blob/main/CONTRIBUTING.md">Help build it</a></li>
             <li><a href="https://github.com/net-merge/website">Website code</a></li>
+            <li><a href="#code-signing">Code signing policy</a></li>
+            <li><a href="#code-signing">Privacy</a></li>
           </ul>
         </nav>
         <nav aria-labelledby="f-contact">
