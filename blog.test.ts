@@ -14,3 +14,12 @@ test("every link to /blog/<slug> points at an article", () => {
     for (const [, slug] of p.html.matchAll(/href="\/blog\/([^"#]+)"/g)) expect(slugs.has(slug ?? ""), `${p.slug} links to ${slug}`).toBe(true);
   }
 });
+
+test("articles carry the home page footer, with links that work off the home page", async () => {
+  const { blogRoutes } = await import("./blog");
+  const html = await blogRoutes["/blog"]!.clone().text();
+  expect(html).toContain('<footer class="foot">');
+  expect(html).toContain('href="/#code-signing"');
+  expect(html).not.toContain('href="#');
+  expect(html).not.toContain("../public/");
+});

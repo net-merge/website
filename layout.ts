@@ -12,6 +12,11 @@ const fonts = [
 
 const styles = await Bun.file(`${import.meta.dir}/src/styles.css`).text();
 
+// The home page's footer, so every page has the same one, with its links made to work from any path.
+const footer = (/<footer class="foot">[\s\S]*<\/footer>/.exec(await Bun.file(`${import.meta.dir}/src/index.html`).text())?.[0] ?? "")
+  .replaceAll("../public/", "/")
+  .replaceAll('href="#', 'href="/#');
+
 export const site = "https://net-merge.org";
 
 // No scripts at all; JSON-LD is read by search engines, never run.
@@ -76,6 +81,7 @@ ${meta.head ?? ""}
 <main class="prose">
 ${body}
 </main>
+${footer}
 </body>
 </html>`;
 }

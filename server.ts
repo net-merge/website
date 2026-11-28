@@ -1,7 +1,7 @@
 import home from "./src/index.html";
 import { changelog } from "./changelog";
 import { blogRoutes, posts } from "./blog";
-import { site } from "./layout";
+import { page, site } from "./layout";
 
 const repo = "net-merge/net-merge";
 const publicDir = `${import.meta.dir}/public`;
@@ -75,9 +75,10 @@ ${posts.map((p) => `  <url><loc>${site}/blog/${p.slug}</loc><lastmod>${p.date}</
 </urlset>
 `;
 
-const notFound = `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Page not found: net-merge</title><body style="font:18px/1.5 system-ui,sans-serif;max-width:40em;margin:15vh auto;padding:0 20px">
-<h1>This page does not exist.</h1><p><a href="/">Go to the net-merge home page</a></p></body></html>`;
+const notFound = page(
+  { title: "Page not found: net-merge", description: "This page does not exist.", path: "/" },
+  `<h1>This page does not exist.</h1><p><a href="/">Go to the net-merge home page</a> or <a href="/blog">read the guides</a>.</p>`,
+);
 
 const server = Bun.serve({
   port: Number(process.env.PORT ?? 3000),
