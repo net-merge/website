@@ -1,5 +1,7 @@
 import home from "./src/index.html";
 import { changelog } from "./changelog";
+import { blogRoutes, posts } from "./blog";
+import { site } from "./layout";
 
 const repo = "net-merge/net-merge";
 const publicDir = `${import.meta.dir}/public`;
@@ -66,6 +68,13 @@ async function currentStats(): Promise<Stats> {
   return stats;
 }
 
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${["/", "/changelog", "/blog"].map((p) => `  <url><loc>${site}${p}</loc></url>`).join("\n")}
+${posts.map((p) => `  <url><loc>${site}/blog/${p.slug}</loc><lastmod>${p.date}</lastmod></url>`).join("\n")}
+</urlset>
+`;
+
 const notFound = `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found: net-merge</title><body style="font:18px/1.5 system-ui,sans-serif;max-width:40em;margin:15vh auto;padding:0 20px">
 <h1>This page does not exist.</h1><p><a href="/">Go to the net-merge home page</a></p></body></html>`;
@@ -76,6 +85,8 @@ const server = Bun.serve({
   routes: {
     "/": home,
     "/changelog": changelog,
+    ...blogRoutes,
+    "/sitemap.xml": new Response(sitemap, { headers: { "Content-Type": "application/xml", "Cache-Control": "public, max-age=3600" } }),
     "/api/stats": async () => Response.json(await currentStats(), { headers: { "Cache-Control": "public, max-age=600" } }),
     ...files,
   },
