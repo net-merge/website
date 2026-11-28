@@ -1,6 +1,6 @@
 ---
-title: "Speedify vs net-merge: which one should you use?"
-description: "Both use Wi-Fi, Ethernet and mobile data at the same time. Speedify bonds them through its servers; net-merge load balances them on your computer. Price, privacy, speed and limits compared."
+title: "Speedify vs net-merge: is Speedify worth it?"
+description: "Is Speedify free? Is it good for gaming? Speedify's bonding VPN compared with net-merge's free load balancing: price, free plan, speed, ping and privacy."
 date: 2026-11-28
 ---
 
@@ -82,6 +82,22 @@ For one big file from one server, turn on parallel downloading in Chrome, Edge o
 (`chrome://flags/#enable-parallel-downloading`) or use a download manager. The file is then fetched over
 several connections, and net-merge spreads those too.
 
+## Common questions about Speedify
+
+**Is Speedify free?** It has a free plan with 5 GB of data a month for Windows, Mac and phones. Linux and
+routers need a paid plan.
+
+**Does Speedify cost money?** After the free 5 GB, yes: $14.99 a month, $89.99 a year or $179.99 for 3
+years, at the prices listed in November 2026.
+
+**Is Speedify good for gaming?** For downloading games, yes. For playing, every packet takes a detour
+through a Speedify server, which usually adds to your ping. net-merge sends game traffic straight out,
+and its Game Mode keeps new downloads off the link a game is using.
+
+**Speedify vs load balancing: which is faster?** For one single connection, Speedify. For many
+connections at once, both get close to the sum of your links.
+[Load balancing vs bonding](/blog/load-balancing-vs-bonding) explains why.
+
 ## Try net-merge
 
 1. Connect your second link: Ethernet, a phone with USB tethering, or a second Wi-Fi card.
@@ -89,4 +105,4 @@ several connections, and net-merge spreads those too.
 3. Start it. The tray menu shows each link's speed and the total.
 
 If you find you really need bonding afterwards, nothing is lost: net-merge removes cleanly and you can
-try Speedify's free plan. More options in [free alternatives to Speedify](/blog/speedify-alternatives).
+try Speedify's free plan. More options in [free alternatives to Speedify](/blog/free-speedify-alternatives).

@@ -25,7 +25,7 @@ export const posts: Post[] = [];
 for await (const name of new Bun.Glob("*.md").scan({ cwd: dir })) {
   posts.push(parsePost(name.slice(0, -3), await Bun.file(`${dir}/${name}`).text()));
 }
-posts.sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
+posts.sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
 
 const longDate = (d: string) =>
   new Date(`${d}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
@@ -72,7 +72,7 @@ function index(): Response {
     .join("\n");
   const body = `<h1>Blog</h1>
 <p>How to use more than one internet connection at a time, on Windows, macOS and Linux. New here? Start with
-<a href="/blog/use-two-internet-connections-at-once">how to use two internet connections at the same time</a>.</p>
+<a href="/blog/combine-two-internet-connections">how to use two internet connections at the same time</a>.</p>
 <ul class="posts">
 ${list}
 </ul>`;

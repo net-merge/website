@@ -1,6 +1,6 @@
 ---
-title: "Free alternatives to Speedify and Connectify Dispatch"
-description: "Connectify Dispatch is gone and Speedify's free plan stops at 5 GB a month. Free ways to use Wi-Fi, Ethernet and mobile data together on Windows, macOS, Linux and Android."
+title: "Free Speedify alternatives: open source ways to combine internet connections"
+description: "Looking for a free or open source Speedify alternative for Windows, Mac, Linux or Android? Software that combines Wi-Fi, Ethernet and mobile data with no data cap, and what replaced Connectify Dispatch."
 date: 2026-11-28
 ---
 
@@ -8,31 +8,32 @@ For years the answer to "how do I combine two internet connections on my PC" was
 Connectify retired it in 2019 and pointed its users to Speedify, a bonding VPN with a 5 GB a month free
 plan and paid plans after that.
 
-If you want to use several connections at once without a subscription or a data cap, here are the free
-options, starting with the easiest. I make the first one, net-merge, so I have tried to say plainly what
+If you want free software to combine internet connections, without a subscription or a data cap, here are
+the options, starting with the easiest. I make the first one, net-merge, so I have tried to say plainly what
 each of them is good and bad at.
 
-## 1. net-merge (Windows, macOS, Linux, Android)
+## 1. net-merge: open source, on GitHub (Windows, macOS, Linux, Android)
 
 [net-merge](/) does what Dispatch did: it spreads your connections over every working link, on your own
 computer. Browsers, Steam, updates, cloud uploads, download managers and torrents get the speed of all
 your links added up.
 
-- **Free, open source (MIT), no account, no data limit.**
+- **Free, open source (MIT), no account, no data limit.** The code is on [GitHub](https://github.com/net-merge/net-merge).
 - **No server and no VPN.** Traffic goes straight out over your own links, so there is no extra ping.
 - **Smart about links:** faster links get more connections, a link without internet gets none, and a
   phone hotspot is treated gently.
 - **Lives in the tray or menu bar,** with each link's speed, per-link speed caps and a Game Mode.
-- **Android app (beta)** to use Wi-Fi and mobile data together on the phone itself, no root needed.
+- **Android app (beta)** to use Wi-Fi and mobile data together on the phone itself, no root needed. See
+  [Wi-Fi and mobile data on Android](/blog/use-wifi-and-mobile-data-at-the-same-time-android).
 
 Limit: one single connection stays on one link, so one big file from one server is not faster. Turning
 on parallel downloads in your browser (`chrome://flags/#enable-parallel-downloading` in Chrome, Edge or
 Brave) fixes that for most downloads.
 
 Set it up: connect your second link, paste the install command from the [home page](/#install), and
-start it. Step-by-step guides: [Ethernet and Wi-Fi on Windows 11](/blog/ethernet-and-wifi-at-the-same-time-windows-11),
-[Wi-Fi and a phone hotspot together](/blog/wifi-and-phone-hotspot-together),
-[phone tethering on a Mac](/blog/mac-phone-tethering-plus-broadband).
+start it. Step-by-step guides: [Ethernet and Wi-Fi on Windows 11](/blog/use-wifi-and-ethernet-at-the-same-time-windows-11),
+[Wi-Fi and a phone hotspot together](/blog/use-wifi-and-mobile-hotspot-at-the-same-time),
+[phone tethering on a Mac](/blog/use-wifi-and-ethernet-at-the-same-time-mac).
 
 Best for: almost everyone who wants faster downloads and browsing from a second connection.
 

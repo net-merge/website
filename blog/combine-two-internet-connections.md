@@ -1,6 +1,6 @@
 ---
-title: "How to use two internet connections at the same time (Windows, macOS, Linux)"
-description: "Your computer can reach the internet over Wi-Fi, Ethernet and a phone at once, but it only uses one. Here is why, and how to make it use all of them."
+title: "How to combine two internet connections for faster speed (Windows, Mac, Linux)"
+description: "Use two internet connections at the same time on one PC: Wi-Fi, Ethernet and a mobile hotspot together. Why Windows uses only one, and how to merge them for faster speed."
 date: 2026-11-28
 ---
 
@@ -8,8 +8,8 @@ Plug an Ethernet cable into a laptop that is already on Wi-Fi and both show as c
 phone's hotspot and that shows up too. But open a speed test and you get the speed of one connection,
 not the total.
 
-This guide explains why, what "using two connections at once" can and cannot do, and how to set it up on
-Windows, macOS and Linux.
+This guide shows how to use two internet connections at the same time on one PC, how to combine them for
+faster speed, and what merging two connections can and cannot do, on Windows 10 and 11, macOS and Linux.
 
 ## Why your computer uses only one connection
 
@@ -26,7 +26,7 @@ routes, and the system ranks them:
 
 The second connection is only a fallback. It takes over when the first one disappears, and not before.
 
-## Two ways to combine connections
+## Can you merge two internet connections into one?
 
 There are two very different ideas hiding behind "combine my internet connections". It is worth knowing
 which one you need before you pick a tool.
@@ -49,10 +49,10 @@ We go deeper on this in [load balancing vs bonding](/blog/load-balancing-vs-bond
 - **A way to connect them at the same time.** Most laptops have one Wi-Fi card, and one card joins one
   network. So Wi-Fi plus a phone hotspot over Wi-Fi does not work on its own. Use USB tethering for the
   phone instead, or add a cheap USB Wi-Fi adapter. See
-  [Wi-Fi and a phone hotspot together](/blog/wifi-and-phone-hotspot-together).
+  [Wi-Fi and a phone hotspot together](/blog/use-wifi-and-mobile-hotspot-at-the-same-time).
 - **Software that spreads the traffic**, because the operating system will not do it for you.
 
-## Option 1: net-merge (free, Windows, macOS, Linux)
+## Option 1: net-merge, free software to combine internet connections
 
 [net-merge](/) is a free, open source app I make that load balances every new connection over all your
 working links. It runs on your computer only: no account, no server, no VPN.
@@ -72,7 +72,7 @@ server is no faster. Chrome, Edge and Brave can split a download into parts: tur
 `chrome://flags/#enable-parallel-downloading` (use `edge://` or `brave://` in those browsers) and that
 download uses every link too.
 
-## Option 2: a dual-WAN router
+## Option 2: two internet connections on one router (dual-WAN)
 
 Routers with two or more WAN ports (for example the TP-Link ER605, or many MikroTik and Ubiquiti
 models) load balance the same way as net-merge, but for every device on your network. They cost money,
@@ -85,7 +85,7 @@ Speedify sends all your traffic through its servers and bonds your links, so eve
 faster. It has a free plan with a monthly data limit, and paid plans after that. Read
 [Speedify vs net-merge](/blog/speedify-vs-net-merge) for the full comparison.
 
-## Option 4: do it by hand on Linux
+## Option 4: combine two internet connections on Linux by hand
 
 Linux can spread connections over two links without extra software, using a multipath default route:
 
@@ -108,6 +108,13 @@ sent its way fail; the route disappears when NetworkManager reconnects; and IPv6
 - **You enjoy routing tables:** the Linux multipath route.
 
 ## Common questions
+
+**Can I use two internet connections at the same time on Windows 10 and 11?** Yes. Windows connects to
+both but sends everything over one; see [Wi-Fi and Ethernet on Windows 11 and 10](/blog/use-wifi-and-ethernet-at-the-same-time-windows-11).
+net-merge works on both versions.
+
+**Can my phone use Wi-Fi and mobile data at the same time?** Yes, on Android. See
+[Wi-Fi and mobile data at the same time on Android](/blog/use-wifi-and-mobile-data-at-the-same-time-android).
 
 **Does using two connections double my speed?** For apps that open many connections, close to it: you
 get roughly the sum of both links. For one single connection, no, unless you use bonding.

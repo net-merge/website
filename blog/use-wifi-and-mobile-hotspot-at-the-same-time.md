@@ -1,16 +1,17 @@
 ---
-title: "How to use Wi-Fi and your phone's hotspot at the same time on a laptop"
-description: "Home Wi-Fi too slow? Add your phone's mobile data on top of it. The one hardware catch, and how to set it up on Windows, macOS and Linux."
+title: "How to use Wi-Fi and mobile hotspot at the same time on a laptop"
+description: "Yes, a laptop can use Wi-Fi and your phone's hotspot or USB tethering at the same time, and add up their speed. The one catch, and the setup for Windows, Mac and Linux."
 date: 2026-11-28
 ---
 
-Your home Wi-Fi does 40 Mbit/s and your phone gets 80 Mbit/s on 5G. Why not use both? You can, but
-there is one catch that trips up almost everyone first.
+Your home Wi-Fi does 40 Mbit/s and your phone gets 80 Mbit/s on 5G. Can you use Wi-Fi and your mobile
+hotspot at the same time, and increase your laptop's internet speed with both? Yes, but there is one catch
+that trips up almost everyone first.
 
-## The catch: one Wi-Fi card joins one network
+## Can you connect to two Wi-Fi networks at once?
 
 A laptop's Wi-Fi card can join only one Wi-Fi network at a time. If you connect to your phone's hotspot
-over Wi-Fi, the laptop leaves your home Wi-Fi. So "Wi-Fi plus hotspot" needs the phone on a second
+over Wi-Fi, the laptop leaves your home Wi-Fi, which is why Wi-Fi and a hotspot seem not to work together. So "Wi-Fi plus hotspot" needs the phone on a second
 path. You have three:
 
 1. **USB tethering (best).** Connect the phone with a cable and turn on tethering. The phone shows up as
@@ -21,7 +22,7 @@ path. You have three:
 3. **Ethernet for the home connection.** If your router is close, plug the laptop in with a cable and use
    the built-in Wi-Fi for the phone's hotspot.
 
-## Turn on tethering on your phone
+## Use USB tethering and Wi-Fi at the same time
 
 **Android:** plug the phone in, then open *Settings > Network & internet > Hotspot & tethering* and turn
 on *USB tethering*. The exact path differs a little between brands.
@@ -36,12 +37,12 @@ Your computer now has two connections. Check it:
 - **Linux:** `ip -br addr` shows the new adapter, often `usb0` or `enx...`.
 
 A Mac cannot use **Android** USB tethering by itself. The app TetherKit adds it; see
-[Android and iPhone tethering on a Mac](/blog/mac-phone-tethering-plus-broadband).
+[Android and iPhone tethering on a Mac](/blog/use-wifi-and-ethernet-at-the-same-time-mac).
 
-## Make the computer use both
+## Combine Wi-Fi and hotspot speed
 
 Having two connections is not enough: the system still sends everything over one of them (here is
-[why](/blog/use-two-internet-connections-at-once)). You need software that spreads the traffic.
+[why](/blog/combine-two-internet-connections)). You need software that spreads the traffic.
 
 With [net-merge](/), which is free:
 
@@ -75,5 +76,5 @@ A phone sharing its connection works hard: the radio never rests and it gets war
 
 ## On the phone itself
 
-Want the phone, not the laptop, to use Wi-Fi and mobile data together? That is a different setup:
-[net-merge for Android](/#android) does it on the phone, no root needed.
+Want the phone, not the laptop, to use Wi-Fi and mobile data together? That is a different setup: see
+[Wi-Fi and mobile data at the same time on Android](/blog/use-wifi-and-mobile-data-at-the-same-time-android).

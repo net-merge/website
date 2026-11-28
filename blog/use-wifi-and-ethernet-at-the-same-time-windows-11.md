@@ -1,6 +1,6 @@
 ---
-title: "How to use Ethernet and Wi-Fi at the same time on Windows 11"
-description: "Windows 11 keeps Wi-Fi as a backup when Ethernet is plugged in. How to keep both connected, why changing the interface metric is not enough, and how to use both at once."
+title: "How to use Wi-Fi and Ethernet at the same time on Windows 11 and 10"
+description: "Can you use Wi-Fi and Ethernet (LAN) at the same time on Windows 11? Yes. Keep both connected, see why the interface metric is not enough, and combine both for faster speed."
 date: 2026-11-28
 ---
 
@@ -8,7 +8,10 @@ You have a wired connection and a Wi-Fi network, maybe from two different provid
 cable and a phone or a neighbour's Wi-Fi in the air. Windows 11 connects to both, then sends everything
 over the cable. Here is how to make it use both.
 
-## Step 1: keep Wi-Fi connected when the cable is plugged in
+**Can you use Wi-Fi and Ethernet at the same time?** Yes. Windows 11 and Windows 10 can stay connected to
+both, and with the right app they use both at once. The steps are the same on Windows 10.
+
+## Step 1: enable Wi-Fi and Ethernet at the same time
 
 Windows can drop Wi-Fi as soon as Ethernet works. Two settings cause this.
 
@@ -59,7 +62,7 @@ still has internet. To undo it, set *Automatic metric* again in the adapter's IP
 NIC teaming, which you may find in old guides, does not help either. It is a Windows Server feature for
 joining cables to the same network, and it does not combine two internet providers.
 
-## Step 3: spread the traffic with net-merge
+## Step 3: use both Wi-Fi and Ethernet at once with net-merge
 
 [net-merge](/) is a free, open source tray app that sends each new connection over one of your working
 links, faster links getting more. It runs on your PC only: no account, no server, no VPN.
@@ -96,4 +99,4 @@ why one is skipped, for example "no internet" or "looks like a VPN adapter".
 then *Run anyway*. The code is on [GitHub](https://github.com/net-merge/net-merge).
 
 More ways to combine connections, on every system: [how to use two internet connections at the same
-time](/blog/use-two-internet-connections-at-once).
+time](/blog/combine-two-internet-connections).

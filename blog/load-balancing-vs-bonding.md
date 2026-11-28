@@ -1,12 +1,15 @@
 ---
-title: "Load balancing vs bonding: why one download doesn't get faster"
-description: "Combining two internet connections means one of two things. What load balancing and bonding each do, what they cost, and which one you need."
+title: "Load balancing vs bonding: can you combine two internet connections into one?"
+description: "Why combining two internet connections does not speed up one download, what load balancing and bonding (Speedify, Peplink) each do, and which one you need."
 date: 2026-11-28
 ---
 
 You added a second internet connection, ran a speed test, and got a big number. Then you downloaded one
 large file and it crawled along at the speed of one link. Nothing is broken: you are seeing the
 difference between **load balancing** and **bonding**.
+
+So can you combine two internet connections into one? Yes, but only bonding does it for a single
+download, and bonding needs a server in the middle. Here is how each works.
 
 ## Connections, not bytes
 
@@ -44,7 +47,7 @@ What load balancing costs: very little. Your traffic goes straight from each lin
 it always did. There is no server in the middle, no extra delay, no subscription and no data limit. If a
 link loses internet, new connections simply go to the others.
 
-## Bonding: one connection over every link
+## Bonding: merge two internet connections into one
 
 Bonding cuts a single connection into packets, sends them over all your links, and puts them back
 together on the other side. Because the server must see one address, "the other side" cannot be the
