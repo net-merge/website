@@ -1,0 +1,91 @@
+{
+  "$schema": "https://fundingjson.org/schema/v1.1.0.json",
+  "version": "v1.1.0",
+  "entity": {
+    "type": "individual",
+    "role": "owner",
+    "name": "Rohit Mahto",
+    "email": "hello@net-merge.org",
+    "description": "I build and maintain net-merge on my own: the Windows, macOS and Linux app, the Android app, the package repositories and the website. I started it in October 2026 and ship a release every week.",
+    "webpageUrl": {
+      "url": "https://net-merge.org"
+    }
+  },
+  "projects": [
+    {
+      "guid": "net-merge",
+      "name": "net-merge",
+      "description": "net-merge uses all your internet connections at the same time. It combines Wi-Fi, Ethernet, USB tethering and phone hotspots and spreads every new connection across them, so downloads, games and browsers get the speed of every link added up. It runs on Windows, macOS, Linux and Android, needs no server or account, and has no telemetry.\n\nSince October 2026: 4,400+ GitHub stars, 100,000+ release downloads, and about 700 Linux machines a day updating from the apt, dnf, zypper, apk and pacman repositories.",
+      "webpageUrl": {
+        "url": "https://net-merge.org"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/net-merge/net-merge",
+        "wellKnown": "https://github.com/net-merge/net-merge/blob/main/.well-known/funding-manifest-urls"
+      },
+      "licenses": [
+        "spdx:MIT"
+      ],
+      "tags": [
+        "networking",
+        "privacy",
+        "linux",
+        "android",
+        "mobile"
+      ]
+    }
+  ],
+  "funding": {
+    "channels": [
+      {
+        "guid": "bank",
+        "type": "bank",
+        "description": "Bank transfer to an account in India. Email hello@net-merge.org for the details."
+      },
+      {
+        "guid": "paypal",
+        "type": "payment-provider",
+        "address": "https://paypal.me/champdev",
+        "description": "PayPal, any amount."
+      }
+    ],
+    "plans": [
+      {
+        "guid": "maintainer-time",
+        "status": "active",
+        "name": "Maintainer time",
+        "description": "One year of part-time maintenance: weekly releases, bug reports and pull request reviews on four platforms, Windows code signing through SignPath, and testing on real Wi-Fi, Ethernet and phone links.",
+        "amount": 10000,
+        "currency": "USD",
+        "frequency": "yearly",
+        "channels": [
+          "bank"
+        ]
+      },
+      {
+        "guid": "macos-signing",
+        "status": "active",
+        "name": "Signed macOS build",
+        "description": "The Apple Developer Program fee, so the macOS build can be signed and notarized and opens without a Gatekeeper warning.",
+        "amount": 99,
+        "currency": "USD",
+        "frequency": "yearly",
+        "channels": [
+          "paypal"
+        ]
+      },
+      {
+        "guid": "any-amount",
+        "status": "active",
+        "name": "Any amount",
+        "description": "Support net-merge with any amount through PayPal.",
+        "amount": 0,
+        "currency": "USD",
+        "frequency": "one-time",
+        "channels": [
+          "paypal"
+        ]
+      }
+    ]
+  }
+}
