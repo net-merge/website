@@ -43,10 +43,10 @@
         "description": "Bank transfer to an account in India. Email hello@net-merge.org for the details."
       },
       {
-        "guid": "paypal",
+        "guid": "ko-fi",
         "type": "payment-provider",
-        "address": "https://paypal.me/champdev",
-        "description": "PayPal, any amount."
+        "address": "https://ko-fi.com/champdev",
+        "description": "Ko-fi, any amount."
       }
     ],
     "plans": [
@@ -71,19 +71,19 @@
         "currency": "USD",
         "frequency": "yearly",
         "channels": [
-          "paypal"
+          "ko-fi"
         ]
       },
       {
         "guid": "any-amount",
         "status": "active",
         "name": "Any amount",
-        "description": "Support net-merge with any amount through PayPal.",
+        "description": "Support net-merge with any amount through Ko-fi.",
         "amount": 0,
         "currency": "USD",
         "frequency": "one-time",
         "channels": [
-          "paypal"
+          "ko-fi"
         ]
       }
     ]
