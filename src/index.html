@@ -358,7 +358,7 @@
             The tray also asks <code>isp-api.net-merge.org</code>, net-merge's own
             <a href="https://github.com/net-merge/isp-api">open-source lookup</a>, who provides each connection,
             to show the provider's name beside it. It sees that connection's public IP address, looks it up in
-            memory and keeps no logs. Versions 0.4.0 to 0.4.4 asked <code>ipwho.is</code>, or <code>ipinfo.io</code>
+            memory and keeps no logs; requests to it pass through Cloudflare. Versions 0.4.0 to 0.4.4 asked <code>ipwho.is</code>, or <code>ipinfo.io</code>
             if that failed. This is on by default; untick <em>Show ISP Names</em> in the menu to stop it.
           </p>
           <p>
