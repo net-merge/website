@@ -361,9 +361,11 @@
             newest release number at start and every 6 hours, unless you untick <em>Check For Updates</em>.
           </p>
           <p>
-            From v0.4.0 the tray also asks <code>ipwho.is</code>, or <code>ipinfo.io</code> if that fails, who
-            provides each connection, to show the provider's name beside it. The service sees that connection's
-            public IP address. This is on by default; untick <em>Show ISP Names</em> in the menu to stop it.
+            The tray also asks <code>isp-api.net-merge.org</code>, net-merge's own
+            <a href="https://github.com/net-merge/isp-api">open-source lookup</a>, who provides each connection,
+            to show the provider's name beside it. It sees that connection's public IP address, looks it up in
+            memory and keeps no logs; requests to it pass through Cloudflare. Versions 0.4.0 to 0.4.4 asked <code>ipwho.is</code>, or <code>ipinfo.io</code>
+            if that failed. This is on by default; untick <em>Show ISP Names</em> in the menu to stop it.
           </p>
           <p>
             The Linux package server, <code>pkg.net-merge.org</code>, counts how many different computers
@@ -373,9 +375,7 @@
             Their privacy policies:
             <a href="https://developers.cloudflare.com/1.1.1.1/privacy/public-dns-resolver/">Cloudflare</a>,
             <a href="https://developers.google.com/speed/public-dns/privacy">Google</a>,
-            <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a>,
-            <a href="https://ipwhois.io/privacy">ipwho.is</a>,
-            <a href="https://ipinfo.io/privacy-policy">ipinfo.io</a>.
+            <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a>.
           </p>
         </div>
       </section>
