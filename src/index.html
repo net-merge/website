@@ -333,8 +333,8 @@
           <h3>Is it free? Does it send my data anywhere?</h3>
           <p>
             It is free and open source. There is no account and no server: your traffic goes straight out through
-            your own connections. The app only connects to 1.1.1.1 and 8.8.8.8 to check that each connection has
-            internet, and to GitHub to look for a new version.
+            your own connections. The app only connects to 1.1.1.1 and 8.8.8.8 (or another <em>Internet Check</em>
+            you pick) to check that each connection has internet, and to GitHub to look for a new version.
           </p>
         </div>
       </section>
@@ -345,7 +345,7 @@
             Free code signing provided by <a href="https://about.signpath.io/">SignPath.io</a>, certificate by
             <a href="https://signpath.org/">SignPath Foundation</a>.
           </p>
-          <p>Signing is being set up: releases up to v0.4.0 are not signed.</p>
+          <p>Signing is being set up: releases up to v0.4.6 are not signed.</p>
           <p>
             Committers and reviewers: <a href="https://github.com/rohit267">@rohit267</a>. Approvers:
             <a href="https://github.com/rohit267">@rohit267</a>.
@@ -359,6 +359,13 @@
             and their IPv6 addresses) on port 443, with a connection that sends no data, to see whether each
             of your connections has internet; and to <code>api.github.com</code>, where the tray reads the
             newest release number at start and every 6 hours, unless you untick <em>Check For Updates</em>.
+          </p>
+          <p>
+            If you pick another <em>Internet Check</em>, it connects to those addresses instead:
+            <code>13.107.42.14</code> and <code>17.253.144.10</code> (Microsoft and Apple), or
+            <code>223.5.5.5</code> and <code>223.6.6.6</code> (Alibaba's AliDNS); or it asks your network's DNS
+            server, or the ones you chose, for a random name under <code>check.net-merge.org</code>. That name
+            reaches net-merge.org's DNS at Cloudflare from your DNS server, not from you.
           </p>
           <p>
             The tray also asks <code>isp-api.net-merge.org</code>, net-merge's own
